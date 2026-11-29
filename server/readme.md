@@ -37,7 +37,7 @@ API endpoints created:
 
 ### Likes and Comment
 
-Likes are not implemented yet.
+Likes are **not implemented yet**.
 
 -   initial top level comments will be fetched with the campaign details.
 -   write a comment functionality is provided with `POST /comments/` end point
