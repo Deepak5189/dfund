@@ -44,11 +44,16 @@ export const logoutAction = () => async (dispatch: AppDispatch) => {
 };
 
 
-export const signUpAction = (formData: any, navigate: any, isConsentGiven: boolean = false, email: string) =>
+
+// I forgot what was the use of isConsentGiven so I am keeping as false for now. 
+// I think i remember based on the function, if a user has given the consent then we will ask him to verify his email. 
+// Still, for now it is false untile we roll-out the email varification functionality.
+export const signUpAction = (formData: any, router: any, isConsentGiven: boolean = false) =>
   async (dispatch: AppDispatch) => {
     try {
       localStorage.removeItem("profile");
       const response = await api.signUp(formData);
+      console.log(response);
       const { error } = response;
       if (error) {
         dispatch({
@@ -61,7 +66,7 @@ export const signUpAction = (formData: any, navigate: any, isConsentGiven: boole
             type: types.SIGNUP_SUCCESS,
             payload: types.SIGNUP_SUCCESS_MESSAGE,
           });
-          navigate("/signin");
+          router.push("/signin");
         }
 
         if (isConsentGiven) {
@@ -69,7 +74,7 @@ export const signUpAction = (formData: any, navigate: any, isConsentGiven: boole
             type: types.SIGNUP_SUCCESS,
             payload: types.SIGNUP_SUCCESS_MESSAGE,
           });
-          navigate("/auth/verify", { state: email });
+          router.push("/auth/verify", { state: { email: formData.get("email") } });
         }
       }
     } catch (error) {

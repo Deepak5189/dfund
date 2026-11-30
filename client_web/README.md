@@ -35,6 +35,11 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+### Currently Working on
+
+`Register (Sign up) page`
+
+
 
 # Timelines
 
@@ -101,6 +106,14 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 -   **Not implemented yet**
 
+## Email verification
+
+-   **Not implemented yet**. isConsentGiven flag in register page will be used for this feature
+
 ## Stripe payment page
 
 -   **Not implemented yet**
+
+# Important Points
+<!-- PS -->
+*   While creating the signup page, I found another feature I will be developing in the future. email verification - For now all the users will have unverified emails but after releasing this feature users can give consent to verify their email while signing up.

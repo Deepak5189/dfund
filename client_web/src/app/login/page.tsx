@@ -167,7 +167,7 @@ export default function LoginPage() {
           {/* Sign up link */}
           <p style={{ textAlign: "center", fontSize: "0.85rem", color: "#8A7B6E" }}>
             Don&apos;t have an account?{" "}
-            <Link href="/register" style={{ color: "#E8820C", fontWeight: 600, textDecoration: "none" }}>
+            <Link href={`/register${callbackUrl ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ''}`} style={{ color: "#E8820C", fontWeight: 600, textDecoration: "none" }}>
               Create one free
             </Link>
           </p>
